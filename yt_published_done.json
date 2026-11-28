@@ -896,5 +896,11 @@
     "mode": "educational",
     "status": "ok",
     "at": "2026-11-28T00:26:54.147549"
+  },
+  "2026-11-28_r2": {
+    "content": "Flexotone",
+    "mode": "product_review",
+    "status": "ok",
+    "at": "2026-11-28T17:42:29.656385"
   }
 }
