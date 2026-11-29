@@ -902,5 +902,11 @@
     "mode": "product_review",
     "status": "ok",
     "at": "2026-11-28T17:42:29.656385"
+  },
+  "2026-11-30": {
+    "content": "EDU:sleep",
+    "mode": "educational",
+    "status": "ok",
+    "at": "2026-11-29T23:03:38.915696"
   }
 }
