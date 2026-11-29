@@ -1,25 +1,25 @@
 {
-  "date": "2026-11-28",
+  "date": "2026-11-30",
   "reels": [
     {
-      "slug": "provadent",
-      "name": "ProvaDent",
-      "category_slug": "dental-health",
-      "mp4_filename": "2026-11-28_1.mp4",
-      "generated": true
-    },
-    {
-      "slug": "prostavive",
-      "name": "ProstaVive",
+      "slug": "prostadine",
+      "name": "Prostadine",
       "category_slug": "prostate-health",
-      "mp4_filename": "2026-11-28_2.mp4",
+      "mp4_filename": "2026-11-30_1.mp4",
       "generated": true
     },
     {
-      "slug": "gluco6",
-      "name": "Gluco6",
+      "slug": "viriflow",
+      "name": "ViriFlow",
+      "category_slug": "prostate-health",
+      "mp4_filename": "2026-11-30_2.mp4",
+      "generated": true
+    },
+    {
+      "slug": "sugar-defender",
+      "name": "Sugar Defender",
       "category_slug": "blood-sugar",
-      "mp4_filename": "2026-11-28_3.mp4",
+      "mp4_filename": "2026-11-30_3.mp4",
       "generated": true
     }
   ]
