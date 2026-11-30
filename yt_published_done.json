@@ -908,5 +908,11 @@
     "mode": "educational",
     "status": "ok",
     "at": "2026-11-29T23:03:38.915696"
+  },
+  "2026-11-30_r2": {
+    "content": "Resurge",
+    "mode": "product_review",
+    "status": "ok",
+    "at": "2026-11-30T22:48:26.382649"
   }
 }
