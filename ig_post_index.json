@@ -1,12 +1,12 @@
 {
   "idx": 4,
   "reel_idx": 0,
-  "cat_idx": 266,
+  "cat_idx": 268,
   "content_idx": {
     "dental": 3,
     "weight": 3,
-    "brain": 2,
-    "prostate": 2,
+    "brain": 3,
+    "prostate": 3,
     "beauty": 2,
     "heart": 2,
     "male": 2,
