@@ -914,5 +914,11 @@
     "mode": "product_review",
     "status": "ok",
     "at": "2026-11-30T22:48:26.382649"
+  },
+  "2026-12-01": {
+    "content": "EDU:heart health",
+    "mode": "educational",
+    "status": "ok",
+    "at": "2026-12-01T07:36:58.284108"
   }
 }
