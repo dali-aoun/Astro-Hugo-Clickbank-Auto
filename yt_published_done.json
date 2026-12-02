@@ -920,5 +920,11 @@
     "mode": "educational",
     "status": "ok",
     "at": "2026-12-01T07:36:58.284108"
+  },
+  "2026-12-02": {
+    "content": "CardioShield",
+    "mode": "product_review",
+    "status": "ok",
+    "at": "2026-12-02T07:07:55.652900"
   }
 }
