@@ -926,5 +926,11 @@
     "mode": "product_review",
     "status": "ok",
     "at": "2026-12-02T07:07:55.652900"
+  },
+  "2026-12-02_r2": {
+    "content": "EDU:wellness",
+    "mode": "educational",
+    "status": "ok",
+    "at": "2026-12-02T14:29:55.926435"
   }
 }
