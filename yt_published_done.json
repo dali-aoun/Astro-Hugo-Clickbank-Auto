@@ -932,5 +932,11 @@
     "mode": "educational",
     "status": "ok",
     "at": "2026-12-02T14:29:55.926435"
+  },
+  "2026-12-03": {
+    "content": "ElectroSlim",
+    "mode": "product_review",
+    "status": "ok",
+    "at": "2026-12-03T11:52:39.726446"
   }
 }
