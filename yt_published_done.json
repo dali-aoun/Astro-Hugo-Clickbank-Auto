@@ -950,5 +950,11 @@
     "mode": "product_review",
     "status": "ok",
     "at": "2026-12-04T18:14:59.744442"
+  },
+  "2026-12-05": {
+    "content": "EDU:dental health",
+    "mode": "educational",
+    "status": "ok",
+    "at": "2026-12-04T23:46:04.544034"
   }
 }
