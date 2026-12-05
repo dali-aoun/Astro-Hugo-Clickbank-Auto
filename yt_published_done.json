@@ -956,5 +956,11 @@
     "mode": "educational",
     "status": "ok",
     "at": "2026-12-04T23:46:04.544034"
+  },
+  "2026-12-05_r2": {
+    "content": "DentaSmile",
+    "mode": "product_review",
+    "status": "ok",
+    "at": "2026-12-05T18:18:11.820696"
   }
 }
