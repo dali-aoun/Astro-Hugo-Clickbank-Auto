@@ -974,5 +974,11 @@
     "mode": "product_review",
     "status": "ok",
     "at": "2026-12-06T18:04:35.260733"
+  },
+  "2026-12-07": {
+    "content": "EDU:prostate health",
+    "mode": "educational",
+    "status": "ok",
+    "at": "2026-12-06T23:11:54.135632"
   }
 }
