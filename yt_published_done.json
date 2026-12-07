@@ -980,5 +980,11 @@
     "mode": "educational",
     "status": "ok",
     "at": "2026-12-06T23:11:54.135632"
+  },
+  "2026-12-08": {
+    "content": "ViriFlow",
+    "mode": "product_review",
+    "status": "ok",
+    "at": "2026-12-07T23:07:44.373128"
   }
 }
