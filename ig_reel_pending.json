@@ -1,25 +1,25 @@
 {
-  "date": "2026-12-09",
+  "date": "2026-12-10",
   "reels": [
     {
-      "slug": "kerassentials",
-      "name": "Kerassentials",
+      "slug": "metanail-complex",
+      "name": "Metanail Complex",
       "category_slug": "beauty-skin",
-      "mp4_filename": "2026-12-09_1.mp4",
+      "mp4_filename": "2026-12-10_1.mp4",
       "generated": true
     },
     {
-      "slug": "primebiome",
-      "name": "PrimeBiome",
+      "slug": "neotonics",
+      "name": "Neotonics",
       "category_slug": "beauty-skin",
-      "mp4_filename": "2026-12-09_2.mp4",
+      "mp4_filename": "2026-12-10_2.mp4",
       "generated": true
     },
     {
-      "slug": "sugar-defender",
-      "name": "Sugar Defender",
+      "slug": "glucotrust",
+      "name": "GlucoTrust",
       "category_slug": "blood-sugar",
-      "mp4_filename": "2026-12-09_3.mp4",
+      "mp4_filename": "2026-12-10_3.mp4",
       "generated": true
     }
   ]
