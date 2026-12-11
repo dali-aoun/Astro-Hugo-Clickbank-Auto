@@ -1,25 +1,25 @@
 {
-  "date": "2026-12-10",
+  "date": "2026-12-11",
   "reels": [
     {
-      "slug": "metanail-complex",
-      "name": "Metanail Complex",
-      "category_slug": "beauty-skin",
-      "mp4_filename": "2026-12-10_1.mp4",
+      "slug": "femipro",
+      "name": "FemiPro",
+      "category_slug": "womens-health",
+      "mp4_filename": "2026-12-11_1.mp4",
       "generated": true
     },
     {
-      "slug": "neotonics",
-      "name": "Neotonics",
-      "category_slug": "beauty-skin",
-      "mp4_filename": "2026-12-10_2.mp4",
+      "slug": "femicore",
+      "name": "FemiCore",
+      "category_slug": "womens-health",
+      "mp4_filename": "2026-12-11_2.mp4",
       "generated": true
     },
     {
-      "slug": "glucotrust",
-      "name": "GlucoTrust",
+      "slug": "gluco-tonic",
+      "name": "Gluco Tonic",
       "category_slug": "blood-sugar",
-      "mp4_filename": "2026-12-10_3.mp4",
+      "mp4_filename": "2026-12-11_3.mp4",
       "generated": true
     }
   ]
