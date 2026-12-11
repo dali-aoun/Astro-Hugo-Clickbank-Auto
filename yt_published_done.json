@@ -1016,5 +1016,11 @@
     "mode": "educational",
     "status": "ok",
     "at": "2026-12-11T02:48:31.951587"
+  },
+  "2026-12-11_r2": {
+    "content": "Red Boost",
+    "mode": "product_review",
+    "status": "ok",
+    "at": "2026-12-11T08:26:25.052948"
   }
 }
