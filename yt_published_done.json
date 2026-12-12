@@ -1022,5 +1022,11 @@
     "mode": "product_review",
     "status": "ok",
     "at": "2026-12-11T08:26:25.052948"
+  },
+  "2026-12-12": {
+    "content": "EDU:male performance",
+    "mode": "educational",
+    "status": "ok",
+    "at": "2026-12-12T02:41:34.283412"
   }
 }
