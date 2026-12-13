@@ -1034,5 +1034,11 @@
     "mode": "product_review",
     "status": "ok",
     "at": "2026-12-12T08:41:59.379969"
+  },
+  "2026-12-13": {
+    "content": "EDU:brain health",
+    "mode": "educational",
+    "status": "ok",
+    "at": "2026-12-13T01:23:43.144745"
   }
 }
