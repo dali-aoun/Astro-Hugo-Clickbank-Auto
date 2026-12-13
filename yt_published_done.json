@@ -1040,5 +1040,11 @@
     "mode": "educational",
     "status": "ok",
     "at": "2026-12-13T01:23:43.144745"
+  },
+  "2026-12-13_r2": {
+    "content": "Neuro Serge",
+    "mode": "product_review",
+    "status": "ok",
+    "at": "2026-12-13T06:50:48.472288"
   }
 }
