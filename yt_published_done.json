@@ -1058,5 +1058,11 @@
     "mode": "product_review",
     "status": "ok",
     "at": "2026-12-14T07:01:06.268464"
+  },
+  "2026-12-15": {
+    "content": "EDU:weight loss",
+    "mode": "educational",
+    "status": "ok",
+    "at": "2026-12-15T06:54:42.499313"
   }
 }
