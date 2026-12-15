@@ -1064,5 +1064,11 @@
     "mode": "educational",
     "status": "ok",
     "at": "2026-12-15T06:54:42.499313"
+  },
+  "2026-12-15_r2": {
+    "content": "Ikaria Juice",
+    "mode": "product_review",
+    "status": "ok",
+    "at": "2026-12-15T13:16:26.262554"
   }
 }
