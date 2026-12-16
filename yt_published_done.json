@@ -1082,5 +1082,11 @@
     "mode": "product_review",
     "status": "ok",
     "at": "2026-12-16T07:58:26.625355"
+  },
+  "2026-12-17": {
+    "content": "EDU:skin care",
+    "mode": "educational",
+    "status": "ok",
+    "at": "2026-12-16T23:23:55.359758"
   }
 }
