@@ -1076,5 +1076,11 @@
     "mode": "educational",
     "status": "ok",
     "at": "2026-12-16T04:29:08.249239"
+  },
+  "2026-12-16_r2": {
+    "content": "PrimeBiome",
+    "mode": "product_review",
+    "status": "ok",
+    "at": "2026-12-16T07:58:26.625355"
   }
 }
