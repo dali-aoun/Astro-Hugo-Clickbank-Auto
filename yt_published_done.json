@@ -1088,5 +1088,11 @@
     "mode": "educational",
     "status": "ok",
     "at": "2026-12-16T23:23:55.359758"
+  },
+  "2026-12-17_r2": {
+    "content": "Neotonics",
+    "mode": "product_review",
+    "status": "ok",
+    "at": "2026-12-17T15:56:54.391347"
   }
 }
