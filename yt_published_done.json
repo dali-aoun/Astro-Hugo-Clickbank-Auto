@@ -1106,5 +1106,11 @@
     "mode": "product_review",
     "status": "ok",
     "at": "2026-12-18T21:03:08.091640"
+  },
+  "2026-12-19": {
+    "content": "EDU:women's health",
+    "mode": "educational",
+    "status": "ok",
+    "at": "2026-12-19T15:06:31.913642"
   }
 }
