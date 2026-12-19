@@ -1112,5 +1112,11 @@
     "mode": "educational",
     "status": "ok",
     "at": "2026-12-19T15:06:31.913642"
+  },
+  "2026-12-19_r2": {
+    "content": "MenoRescue",
+    "mode": "product_review",
+    "status": "ok",
+    "at": "2026-12-19T20:11:24.403646"
   }
 }
