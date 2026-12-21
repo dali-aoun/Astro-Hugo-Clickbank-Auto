@@ -1130,5 +1130,11 @@
     "mode": "product_review",
     "status": "ok",
     "at": "2026-12-20T20:32:48.999148"
+  },
+  "2026-12-21": {
+    "content": "EDU:blood sugar",
+    "mode": "educational",
+    "status": "ok",
+    "at": "2026-12-21T19:17:29.931061"
   }
 }
