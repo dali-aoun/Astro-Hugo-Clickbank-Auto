@@ -162,7 +162,77 @@ def publish_next(tips):
     log(f"  Uploaded https://youtube.com/shorts/{video_id}")
 
 
+IG_DONE_FILE = "tips_ig_done.json"
+IG_NEXT_FILE = "ig_tip_next.json"
+IG_ASSETS_REPO = "dali-aoun/ig-assets"
+IG_API = "https://graph.facebook.com/v19.0"
+
+
+def _load(path):
+    return json.load(open(path, encoding="utf-8")) if os.path.exists(path) else {}
+
+
+def ig_render_next(tips):
+    """Phase 1: render the next tip not yet on Instagram and describe it in IG_NEXT_FILE."""
+    done = _load(IG_DONE_FILE)
+    queue = [t for t in tips if t["id"] not in done]
+    if not queue:
+        log("All tips already on Instagram")
+        return
+    tip = queue[0]
+    log(f"Instagram: rendering tip {tip['id']} {tip['slug']}")
+    with tempfile.TemporaryDirectory() as tmp:
+        path = render(tip, tmp)
+    caption = f"{tip['voice']}\n\n{DISCLAIMER}\n\nMore guides: link in bio.\n\n#healthtips #over50 #wellness #seniorhealth"
+    with open(IG_NEXT_FILE, "w", encoding="utf-8") as f:
+        json.dump({"id": tip["id"], "file": os.path.basename(path), "caption": caption}, f)
+
+
+def ig_publish_next():
+    """Phase 2 (after the mp4 is pushed to ig-assets): publish it as a Reel and record it."""
+    if not os.path.exists(IG_NEXT_FILE):
+        log("Nothing to publish on Instagram")
+        return
+    nxt = json.load(open(IG_NEXT_FILE, encoding="utf-8"))
+    url = f"https://raw.githubusercontent.com/{IG_ASSETS_REPO}/master/ig_reels/{nxt['file']}"
+    for _ in range(18):
+        if requests.head(url, timeout=10).status_code == 200:
+            break
+        time.sleep(10)
+    else:
+        sys.exit(f"Video not reachable on CDN: {url}")
+    token, uid = os.environ["INSTAGRAM_ACCESS_TOKEN"], os.environ["INSTAGRAM_USER_ID"]
+    r = requests.post(f"{IG_API}/{uid}/media", timeout=60, params={
+        "media_type": "REELS", "video_url": url, "caption": nxt["caption"], "access_token": token})
+    if r.status_code != 200:
+        sys.exit(f"Instagram container failed {r.status_code}: {r.text[:300]}")
+    container = r.json()["id"]
+    for _ in range(30):
+        time.sleep(10)
+        status = requests.get(f"{IG_API}/{container}", timeout=30,
+                              params={"fields": "status_code", "access_token": token}).json().get("status_code")
+        log(f"  Reel status: {status}")
+        if status == "FINISHED":
+            break
+        if status == "ERROR":
+            sys.exit("Instagram reel processing failed")
+    else:
+        sys.exit("Instagram reel processing timed out")
+    pub = requests.post(f"{IG_API}/{uid}/media_publish", timeout=60,
+                        params={"creation_id": container, "access_token": token})
+    if pub.status_code != 200:
+        sys.exit(f"Instagram publish failed {pub.status_code}: {pub.text[:300]}")
+    done = _load(IG_DONE_FILE)
+    done[nxt["id"]] = {"media_id": pub.json().get("id"), "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
+    with open(IG_DONE_FILE, "w", encoding="utf-8") as f:
+        json.dump(done, f, indent=2)
+    log(f"  Published reel {pub.json().get('id')}")
+
+
 def main():
+    phase = os.environ.get("IG_PHASE")
+    if phase == "publish":  # no rendering, no Pexels needed
+        return ig_publish_next()
     if not PEXELS_API_KEY:
         sys.exit("PEXELS_API_KEY missing")
     if not FONT:
@@ -170,6 +240,8 @@ def main():
     wanted = {s for s in os.environ.get("TIP_IDS", "").replace(" ", "").split(",") if s}
     with open("tips.json", encoding="utf-8") as f:
         tips = [t for t in json.load(f) if not wanted or t["id"] in wanted]
+    if phase == "render":
+        return ig_render_next(tips)
     if os.environ.get("PUBLISH") == "1":
         return publish_next(tips)
     failed = []

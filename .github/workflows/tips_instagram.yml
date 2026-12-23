@@ -1,0 +1,77 @@
+name: Tips Reels - publish to Instagram
+
+on:
+  schedule:
+    # 1 tip/day, away from the existing Instagram slot (17:00 UTC)
+    - cron: '0 14 * * *'
+  workflow_dispatch:
+    inputs:
+      tip_ids:
+        description: 'Tip id to publish (empty = next one not yet on Instagram), e.g. 04'
+        required: false
+        default: ''
+
+concurrency:
+  group: tips-instagram
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install ffmpeg and fonts
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends fonts-liberation fonts-dejavu-core ffmpeg
+      - run: pip install requests edge-tts
+      - name: Render next tip
+        env:
+          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+          TIP_IDS: ${{ github.event.inputs.tip_ids }}
+          IG_PHASE: render
+        run: python publish_tips.py
+      - name: Push video to public CDN (ig-assets)
+        run: |
+          [ -f ig_tip_next.json ] || { echo "Nothing to push"; exit 0; }
+          FILE=$(python3 -c "import json; print(json.load(open('ig_tip_next.json'))['file'])")
+          mkdir -p ~/.ssh
+          echo "${{ secrets.IG_ASSETS_DEPLOY_KEY }}" > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+          ssh-keyscan github.com >> ~/.ssh/known_hosts 2>/dev/null
+          export GIT_SSH_COMMAND="ssh -i ~/.ssh/id_ed25519 -o StrictHostKeyChecking=no"
+          git clone git@github.com:dali-aoun/ig-assets.git /tmp/ig-assets
+          mkdir -p /tmp/ig-assets/ig_reels
+          cp "out/$FILE" "/tmp/ig-assets/ig_reels/$FILE"
+          cd /tmp/ig-assets
+          git config user.name "social-bot"
+          git config user.email "bot@noreply.github.com"
+          git add ig_reels/
+          git diff --cached --quiet || git commit -m "ig tip: $FILE"
+          for i in 1 2 3 4 5; do
+            git pull --rebase && git push && break
+            sleep 5
+          done
+      - name: Publish Reel
+        env:
+          INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
+          INSTAGRAM_USER_ID: ${{ secrets.INSTAGRAM_USER_ID }}
+          IG_PHASE: publish
+        run: python publish_tips.py
+      - name: Commit state
+        if: success()
+        run: |
+          git config user.name "social-bot"
+          git config user.email "bot@noreply.github.com"
+          git add tips_ig_done.json
+          git diff --cached --quiet || git commit -m "tips-ig: $(date -u +%Y-%m-%d_%Hh)"
+          for i in 1 2 3 4 5; do
+            git pull --rebase && git push && break
+            echo "Push attempt $i failed, retrying in 5s..."
+            sleep 5
+          done
