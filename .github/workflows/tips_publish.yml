@@ -1,0 +1,50 @@
+﻿name: Tips Shorts - publish to YouTube
+
+on:
+  workflow_dispatch:
+    inputs:
+      tip_ids:
+        description: 'Tip id to publish (empty = next unpublished), e.g. 04'
+        required: false
+        default: ''
+
+concurrency:
+  group: tips-publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install ffmpeg and fonts
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends fonts-liberation fonts-dejavu-core ffmpeg
+      - run: pip install requests edge-tts
+      - name: Render and upload one tip
+        env:
+          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          TIP_IDS: ${{ github.event.inputs.tip_ids }}
+          PUBLISH: '1'
+        run: python publish_tips.py
+      - name: Commit state
+        if: success()
+        run: |
+          git config user.name "social-bot"
+          git config user.email "bot@noreply.github.com"
+          git add tips_done.json
+          git diff --cached --quiet || git commit -m "tips: $(date -u +%Y-%m-%d_%Hh)"
+          for i in 1 2 3 4 5; do
+            git pull --rebase && git push && break
+            echo "Push attempt $i failed, retrying in 5s..."
+            sleep 5
+          done

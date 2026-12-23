@@ -10,6 +10,7 @@ import random
 import subprocess
 import sys
 import tempfile
+import time
 
 import requests
 
@@ -107,6 +108,60 @@ def render(tip, tmp):
     return out
 
 
+DONE_FILE = "tips_done.json"
+SITE_URL = "https://reviews.thehappy-healthy-life.com"
+DISCLAIMER = "Educational only. Not medical advice. Talk to your doctor."
+
+
+def yt_access_token():
+    r = requests.post("https://oauth2.googleapis.com/token", data={
+        "client_id": os.environ["YT_CLIENT_ID"],
+        "client_secret": os.environ["YT_CLIENT_SECRET"],
+        "refresh_token": os.environ["YT_REFRESH_TOKEN"],
+        "grant_type": "refresh_token",
+    }, timeout=30)
+    r.raise_for_status()
+    return r.json()["access_token"]
+
+
+def yt_upload(path, tip, token):
+    description = (f"{tip['voice']}\n\n{DISCLAIMER}\n\nMore: {SITE_URL}/?utm_source=youtube&utm_medium=shorts"
+                   f"&utm_content=tip-{tip['id']}\n\n#shorts #healthtips")
+    meta = {
+        "snippet": {"title": tip["title"][:100], "description": description,
+                    "tags": ["health tips", "wellness", "over 50", "shorts"], "categoryId": "26"},
+        "status": {"privacyStatus": "public", "selfDeclaredMadeForKids": False},
+    }
+    headers = {"Authorization": f"Bearer {token}", "Content-Type": "application/json"}
+    r = requests.post("https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status",
+                      json=meta, headers=headers, timeout=30)
+    r.raise_for_status()
+    with open(path, "rb") as f:
+        data = f.read()
+    r2 = requests.put(r.headers["Location"], data=data, timeout=300,
+                      headers={"Content-Type": "video/mp4", "Content-Length": str(len(data))})
+    r2.raise_for_status()
+    return r2.json()["id"]
+
+
+def publish_next(tips):
+    """Render + upload the next unpublished tip (or the ids in TIP_IDS) to YouTube, one per run."""
+    done = json.load(open(DONE_FILE, encoding="utf-8")) if os.path.exists(DONE_FILE) else {}
+    queue = [t for t in tips if t["id"] not in done]
+    if not queue:
+        log("All tips already published")
+        return
+    tip = queue[0]
+    log(f"Publishing tip {tip['id']} {tip['slug']}")
+    with tempfile.TemporaryDirectory() as tmp:
+        path = render(tip, tmp)
+        video_id = yt_upload(path, tip, yt_access_token())
+    done[tip["id"]] = {"video_id": video_id, "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
+    with open(DONE_FILE, "w", encoding="utf-8") as f:
+        json.dump(done, f, indent=2)
+    log(f"  Uploaded https://youtube.com/shorts/{video_id}")
+
+
 def main():
     if not PEXELS_API_KEY:
         sys.exit("PEXELS_API_KEY missing")
@@ -115,6 +170,8 @@ def main():
     wanted = {s for s in os.environ.get("TIP_IDS", "").replace(" ", "").split(",") if s}
     with open("tips.json", encoding="utf-8") as f:
         tips = [t for t in json.load(f) if not wanted or t["id"] in wanted]
+    if os.environ.get("PUBLISH") == "1":
+        return publish_next(tips)
     failed = []
     for tip in tips:
         log(f"Tip {tip['id']} {tip['slug']}")
