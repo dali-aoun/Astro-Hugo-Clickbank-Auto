@@ -1,0 +1,62 @@
+[
+  {
+    "id": "01", "slug": "walk-after-meals",
+    "voice": "Do this for ten minutes after dinner. A short walk after eating can lower the blood sugar spike. Studies found a clear effect after meals. A slow pace is enough. No gym needed.",
+    "screens": ["Do this after dinner", "10 min walk", "Lower blood sugar\nspike", "Slow pace\nis enough", "No gym needed"],
+    "pexels": ["senior couple walking park evening", "man walking outdoors evening", "woman walking park"]
+  },
+  {
+    "id": "02", "slug": "food-order",
+    "voice": "Eat your food in this order. Vegetables and protein first, carbs last. In small studies, this order lowered the blood sugar rise after the same meal. Same food, different order.",
+    "screens": ["Eat in this order", "1 Veggies", "2 Protein", "3 Carbs", "Same food\nDifferent order"],
+    "pexels": ["woman eating healthy salad dinner", "healthy meal vegetables chicken plate", "man eating dinner table"]
+  },
+  {
+    "id": "03", "slug": "bad-breakfasts",
+    "voice": "These three breakfasts spike your blood sugar. Sweet cereal, fruit juice, and a plain pastry are mostly fast carbs. Pair carbs with protein or fibre to slow it down. Try eggs, plain yogurt, or oats with nuts.",
+    "screens": ["3 breakfasts that\nspike sugar", "Sweet cereal", "Fruit juice", "Plain pastry", "Add protein\nor fibre"],
+    "pexels": ["woman eating breakfast kitchen", "breakfast table cereal juice", "man having breakfast morning"]
+  },
+  {
+    "id": "04", "slug": "sugar-names",
+    "voice": "Sugar hides under these names. Dextrose. Maltose. Corn syrup solids. Evaporated cane juice. If it ends in O S E, check it. Read the label before you buy.",
+    "screens": ["Sugar hides under\nthese names", "Dextrose", "Maltose", "Corn syrup solids", "Evaporated\ncane juice", "Ends in -ose?\nIt is sugar.", "Read the label\nbefore you buy"],
+    "pexels": ["woman reading food label grocery store", "person checking nutrition label supermarket", "man reading product label shopping"]
+  },
+  {
+    "id": "05", "slug": "chair-test",
+    "voice": "Knees hurt on stairs? Try this chair test. Stand up from a chair without using your hands, five times. Strong thigh muscles take load off the knee. If it hurts, ask a physiotherapist.",
+    "screens": ["Knees hurt\non stairs?", "Chair test", "Stand up x5\nno hands", "Strong thighs\nhelp your knees", "If it hurts,\nask a physio"],
+    "pexels": ["senior woman standing up from chair", "elderly man rising from chair", "older person sitting and standing"]
+  },
+  {
+    "id": "06", "slug": "weight-and-knees",
+    "voice": "Every pound you lose is four pounds off your knees. Researchers estimated that each pound of body weight adds about four pounds of force on the knee when you walk. Small weight loss, real relief for many people.",
+    "screens": ["1 lb lost", "= 4 lb less\non your knees", "Estimate\nwhen walking", "Small loss,\nreal relief"],
+    "pexels": ["person stepping on bathroom scale", "senior walking knee pain", "man holding knee walking"]
+  },
+  {
+    "id": "07", "slug": "night-bathroom",
+    "voice": "Up at night to pee? Change this one habit. Stop drinking fluids two to three hours before bed. Cut caffeine and alcohol in the evening. Drink more earlier in the day. Still waking up twice or more? See your doctor.",
+    "screens": ["Up at night\nto pee?", "No fluids\n2-3 h before bed", "No evening\ncaffeine or alcohol", "Drink more\nearlier", "Still 2+ times?\nSee your doctor"],
+    "pexels": ["man waking up night bedroom", "older man tired bed night", "man drinking water kitchen evening"]
+  },
+  {
+    "id": "08", "slug": "cool-bedroom",
+    "voice": "Can't sleep after fifty? Check your bedroom. A cooler room, around sixty five degrees Fahrenheit, helps many people fall asleep. Wake up at the same time every day. Screens off thirty minutes before bed.",
+    "screens": ["Can't sleep\nafter 50?", "Cool room\n65 F / 18 C", "Same wake-up\ntime daily", "Screens off\n30 min before bed"],
+    "pexels": ["woman sleeping peacefully bedroom", "older man sleeping bed night", "person awake night bed phone"]
+  },
+  {
+    "id": "09", "slug": "label-dose",
+    "voice": "Check this on every supplement label. Is the dose of each ingredient listed? If it only says proprietary blend, you cannot know how much of each ingredient you get. No dose, no deal.",
+    "screens": ["Check this\non every label", "Dose per\ningredient?", "Proprietary blend\n= hidden doses", "No dose,\nno deal"],
+    "pexels": ["person reading supplement bottle label", "woman holding vitamin bottle", "man looking at pill bottle label"]
+  },
+  {
+    "id": "10", "slug": "label-third-party",
+    "voice": "One word on a label that matters. Third party tested. Seals like U S P or N S F mean an outside lab checked what is in the bottle. A seal is not a guarantee it works, but it shows the contents were checked. Look for the seal.",
+    "screens": ["One word\nthat matters", "Third-party\ntested", "USP / NSF seals", "Outside lab\nchecked the bottle", "Look for\nthe seal"],
+    "pexels": ["person comparing supplement bottles shelf", "pharmacy shelves vitamins customer", "woman choosing vitamins store"]
+  }
+]

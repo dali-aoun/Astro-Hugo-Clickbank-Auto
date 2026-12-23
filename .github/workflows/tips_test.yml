@@ -1,0 +1,40 @@
+﻿name: Tips Shorts (render test, no publishing)
+
+on:
+  push:
+    branches: [tips-test]
+    paths: ['tips.json', 'publish_tips.py', '.github/workflows/tips_test.yml']
+  workflow_dispatch:
+    inputs:
+      tip_ids:
+        description: 'Comma-separated tip ids to render (empty = all), e.g. 04,07'
+        required: false
+        default: ''
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install ffmpeg and fonts
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends fonts-liberation fonts-dejavu-core ffmpeg
+      - run: pip install requests edge-tts
+      - name: Render tips
+        env:
+          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+          TIP_IDS: ${{ github.event.inputs.tip_ids }}
+        run: python publish_tips.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tips-shorts
+          path: out/*.mp4
+          if-no-files-found: warn
+          retention-days: 7
