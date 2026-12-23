@@ -1,6 +1,11 @@
-﻿name: Tips Shorts - publish to YouTube
+name: Tips Shorts - publish to YouTube
 
 on:
+  schedule:
+    # 3 tips/day, away from the existing YouTube slots (09:30 and 17:00 UTC)
+    - cron: '0 13 * * *'
+    - cron: '30 18 * * *'
+    - cron: '0 23 * * *'
   workflow_dispatch:
     inputs:
       tip_ids:
