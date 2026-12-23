@@ -186,8 +186,8 @@ jobs:
           done
 
   youtube:
+    # Scheduled runs paused 2026-12-23 (old product Shorts: ~0 impressions). Manual dispatch still works.
     if: >
-      (github.event_name == 'schedule' && (github.event.schedule == '0 17 * * *' || github.event.schedule == '30 9 * * *')) ||
       github.event.inputs.platform == 'all' ||
       github.event.inputs.platform == 'youtube'
     runs-on: ubuntu-latest
