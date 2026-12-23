@@ -83,16 +83,20 @@ def render(tip, tmp):
     step = dur / len(screens)
     filters = ["scale=1080:1920:force_original_aspect_ratio=increase", "crop=1080:1920",
                "eq=brightness=-0.08"]
+    line_h = 152  # one drawtext per line: a newline inside textfile renders a tofu glyph
     for i, text in enumerate(screens):
-        tf = os.path.join(tmp, f"t{i}.txt")
-        with open(tf, "w", encoding="utf-8") as f:
-            f.write(text)
         start = round(i * step, 2)
         end = round(total if i == len(screens) - 1 else (i + 1) * step, 2)
-        filters.append(
-            f"drawtext=fontfile={FONT}:textfile={tf}:fontcolor=white:fontsize=88:line_spacing=16"
-            f":box=1:boxcolor=black@0.55:boxborderw=32:x=(w-text_w)/2:y=(h-text_h)/2"
-            f":enable='between(t,{start},{end})'")
+        lines = text.split("\n")
+        for j, line in enumerate(lines):
+            tf = os.path.join(tmp, f"t{i}_{j}.txt")
+            with open(tf, "w", encoding="utf-8", newline="") as f:
+                f.write(line)
+            offset = int((j - (len(lines) - 1) / 2) * line_h)
+            filters.append(
+                f"drawtext=fontfile={FONT}:textfile={tf}:fontcolor=white:fontsize=88"
+                f":box=1:boxcolor=black@0.55:boxborderw=32:x=(w-text_w)/2:y=(h-text_h)/2+({offset})"
+                f":enable='between(t,{start},{end})'")
     os.makedirs(OUT_DIR, exist_ok=True)
     out = os.path.join(OUT_DIR, f"tip-{tip['id']}-{tip['slug']}.mp4")
     subprocess.run([
