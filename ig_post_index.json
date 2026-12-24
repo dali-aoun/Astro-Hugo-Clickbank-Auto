@@ -1,7 +1,7 @@
 {
   "idx": 4,
   "reel_idx": 0,
-  "cat_idx": 308,
+  "cat_idx": 310,
   "content_idx": {
     "dental": 6,
     "weight": 6,
@@ -11,8 +11,8 @@
     "heart": 6,
     "male": 6,
     "blood": 4,
-    "sleep": 3,
-    "joint": 5,
+    "sleep": 4,
+    "joint": 6,
     "womens": 5,
     "general": 5
   }
