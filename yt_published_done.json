@@ -1160,5 +1160,11 @@
     "mode": "educational",
     "status": "ok",
     "at": "2026-12-29T19:59:45.991125"
+  },
+  "2026-12-29_r2": {
+    "content": "Resurge",
+    "mode": "product_review",
+    "status": "ok",
+    "at": "2026-12-29T20:19:45.278522"
   }
 }
