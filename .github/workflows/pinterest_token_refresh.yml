@@ -1,0 +1,41 @@
+name: Pinterest Token Refresh
+
+on:
+  schedule:
+    - cron: '17 6 1,15 * *'   # 1st and 15th of each month (access token lives 30 days, refresh token 60)
+  workflow_dispatch:
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Refresh Pinterest tokens and store them
+        env:
+          PINTEREST_APP_ID: '1585689'
+          PINTEREST_APP_SECRET: ${{ secrets.PINTEREST_APP_SECRET }}
+          PINTEREST_REFRESH_TOKEN: ${{ secrets.PINTEREST_REFRESH_TOKEN }}
+          GH_TOKEN: ${{ secrets.GH_PAT }}
+        run: |
+          python3 - <<'PY'
+          import base64, json, os, subprocess, sys, urllib.error, urllib.parse, urllib.request
+          for k in ("PINTEREST_APP_SECRET", "PINTEREST_REFRESH_TOKEN", "GH_TOKEN"):
+              if not os.environ.get(k):
+                  sys.exit(f"Missing secret: {k}")
+          basic = base64.b64encode(f"{os.environ['PINTEREST_APP_ID']}:{os.environ['PINTEREST_APP_SECRET']}".encode()).decode()
+          body = urllib.parse.urlencode({"grant_type": "refresh_token",
+                                         "refresh_token": os.environ["PINTEREST_REFRESH_TOKEN"]}).encode()
+          req = urllib.request.Request("https://api.pinterest.com/v5/oauth/token", data=body, headers={
+              "Authorization": f"Basic {basic}", "Content-Type": "application/x-www-form-urlencoded"})
+          try:
+              data = json.load(urllib.request.urlopen(req, timeout=30))
+          except urllib.error.HTTPError as e:
+              sys.exit(f"Pinterest refresh failed: HTTP {e.code}")
+          repo = os.environ["GITHUB_REPOSITORY"]
+          def put(name, value):
+              subprocess.run(["gh", "secret", "set", name, "-R", repo], input=value, text=True, check=True)
+          put("PINTEREST_ACCESS_TOKEN", data["access_token"])
+          # Pinterest may rotate the refresh token: always store the new one when returned.
+          if data.get("refresh_token"):
+              put("PINTEREST_REFRESH_TOKEN", data["refresh_token"])
+          print("Pinterest tokens refreshed. Scopes:", data.get("scope"), "| access expires in days:", round(data.get("expires_in", 0) / 86400, 1))
+          PY
