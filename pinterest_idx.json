@@ -1,5 +1,5 @@
 {
-  "board_idx": 584,
+  "board_idx": 587,
   "content_idx": {
     "dental": 9,
     "weight": 9,
@@ -9,9 +9,9 @@
     "heart": 9,
     "male": 9,
     "blood": 9,
-    "sleep": 8,
-    "joint": 8,
-    "womens": 8,
+    "sleep": 9,
+    "joint": 9,
+    "womens": 9,
     "general": 8
   }
 }
