@@ -1,11 +1,11 @@
 {
-  "board_idx": 590,
+  "board_idx": 593,
   "content_idx": {
     "dental": 10,
     "weight": 10,
-    "brain": 9,
-    "prostate": 9,
-    "beauty": 9,
+    "brain": 10,
+    "prostate": 10,
+    "beauty": 10,
     "heart": 9,
     "male": 9,
     "blood": 9,
