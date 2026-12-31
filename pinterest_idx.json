@@ -1,8 +1,8 @@
 {
-  "board_idx": 587,
+  "board_idx": 590,
   "content_idx": {
-    "dental": 9,
-    "weight": 9,
+    "dental": 10,
+    "weight": 10,
     "brain": 9,
     "prostate": 9,
     "beauty": 9,
@@ -12,6 +12,6 @@
     "sleep": 9,
     "joint": 9,
     "womens": 9,
-    "general": 8
+    "general": 9
   }
 }
